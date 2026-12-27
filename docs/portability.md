@@ -27,7 +27,7 @@ What isn’t:
 - **Reliance on the Durable Object running one request at a time.** Several operations read, then write, in two statements, and are only correct because nothing else runs in between. See section 3.2.
 - **Synchronous storage.** The locks and their tickets (`lib/core/locks.js`) and the rate limits use the Durable Object’s synchronous `SqlStorage`, not the `Database` interface.
 - **WebSockets and alarms.** Live updates (locks, presence, comment and credential notices) use hibernating WebSockets, and the background jobs (releasing orphaned locks, retrying token revocations) use the Durable Object’s alarm.
-- **Tenancy.** Each site is a Durable Object with its own SQLite database, found through a registry object.
+- **Tenancy.** Each site is a Durable Object with its own SQLite database, found through a registry object. The Worker proves itself to both with a token derived from `ADMIN_SECRET` (`service-token.js`), as other Workers in the account can bind to the class.
 - **GitHub everywhere.** Nine core modules import `lib/git/github` directly. The `github_account` table, the `github_*` settings and several error codes the CMS knows are named after it.
 
 ## 3. Design

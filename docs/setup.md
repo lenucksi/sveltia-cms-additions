@@ -64,12 +64,15 @@ Changing `ADMIN_SECRET` and re-wrapping the data key with the previous secret ke
 
 1. Turn on two-factor authentication for the Cloudflare and GitHub accounts. Give Cloudflare members the smallest role that works, and scope API tokens.
 2. Keep `ADMIN_SECRET` in a password manager, and nowhere else.
-3. Make sure the GitHub App is installed on the site’s repository only.
-4. Add a ruleset to the repository that blocks force pushes and restricts deletions on the default branch and on tags, without the app on its bypass list. The **GitHub** section of Administration warns you until there is one.
-5. Move deployment secrets to environment secrets limited to protected branches, so a change pushed through the CMS can’t reach them.
-6. Check the allowed domains. Besides letting a site use the service, they decide where sign-in codes may be sent, so list only sites you control. Codes only go to a domain listed as it is, not through a wildcard, and on it, to the CMS page an admin last saved the settings from. Entries match any port on the host, so list only hosts where every port is yours (sign-in codes still go only to the exact recorded CMS page). Prefer exact hostnames; a wildcard is only accepted as a leading `*.`, e.g. `*.example.com`, and never on a domain others can get subdomains of, e.g. `*.pages.dev` or `*.netlify.app`. Entries saved by an earlier version with a wildcard elsewhere, e.g. `example.*`, no longer match anything.
-7. Pin the version of Sveltia CMS your site loads, and add a Content Security Policy to the CMS page.
-8. Watch this repository’s releases, and update when the Administration page says a new one is out.
+3. Keep the service apart from projects others can deploy to. Every Worker and Pages project in a Cloudflare account can bind to the service’s Durable Object, and by default, Cloudflare Pages builds and deploys every branch pushed to a connected repository, without review. Anyone who can push a branch, which includes every editor, may be able to run code in the account that way. The service refuses calls that don’t come from itself, but that can’t protect it from code that can deploy Workers, e.g. a build with access to an API token that can edit them. So do one of these:
+   - Deploy the service to a Cloudflare account of its own, with no other project in it. This is the safest choice.
+   - Otherwise, turn off branch previews for every project in the account, not just the site’s. For Pages, go to **Settings** > **Build** > **Branch control** and set the preview branches to **None**. For Workers Builds, uncheck **Enable Preview Builds** in the same place. The CMS can’t link to previews of unpublished entries then.
+4. Make sure the GitHub App is installed on the site’s repository only.
+5. Add a ruleset to the repository that blocks force pushes and restricts deletions on the default branch and on tags, without the app on its bypass list. The **GitHub** section of Administration warns you until there is one.
+6. Move deployment secrets to environment secrets limited to protected branches, so a change pushed through the CMS can’t reach them.
+7. Check the allowed domains. Besides letting a site use the service, they decide where sign-in codes may be sent, so list only sites you control. Codes only go to a domain listed as it is, not through a wildcard, and on it, to the CMS page an admin last saved the settings from. Entries match any port on the host, so list only hosts where every port is yours (sign-in codes still go only to the exact recorded CMS page). Prefer exact hostnames; a wildcard is only accepted as a leading `*.`, e.g. `*.example.com`, and never on a domain others can get subdomains of, e.g. `*.pages.dev` or `*.netlify.app`. Entries saved by an earlier version with a wildcard elsewhere, e.g. `example.*`, no longer match anything.
+8. Pin the version of Sveltia CMS your site loads, and add a Content Security Policy to the CMS page.
+9. Watch this repository’s releases, and update when the Administration page says a new one is out.
 
 A few things work as designed, but are worth knowing:
 
