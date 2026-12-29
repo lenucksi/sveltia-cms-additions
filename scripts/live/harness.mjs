@@ -9,7 +9,7 @@ import { createApp } from '../../lib/core/app.js';
 import { getDataKeys } from '../../lib/core/crypto/data-key.js';
 import { github } from '../../lib/git/github/index.js';
 import { createMemoryPlatform } from '../../lib/platforms/memory/index.js';
-import { createNodeSqliteDialect } from '../../lib/platforms/memory/sqlite.js';
+import { createNodeSqliteDialect } from '../../lib/platforms/node-sqlite.js';
 
 /**
  * @import { GitProvider } from '../../lib/core/git-provider.js';
