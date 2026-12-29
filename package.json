@@ -20,6 +20,7 @@
   "sideEffects": false,
   "type": "module",
   "exports": {
+    "./bun": "./lib/platforms/bun/index.js",
     "./cloudflare": "./lib/platforms/cloudflare/index.js",
     "./package.json": "./package.json"
   },

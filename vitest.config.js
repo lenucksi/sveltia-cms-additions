@@ -31,8 +31,8 @@ export default defineConfig({
         test: {
           name: 'cloudflare',
           include: ['lib/**/*.test.js'],
-          // The in-memory platform runs on Node only
-          exclude: ['lib/platforms/memory/**'],
+          // The in-memory and Bun platforms run on Node/Bun only
+          exclude: ['lib/platforms/memory/**', 'lib/platforms/bun/**'],
         },
       },
       {
@@ -52,6 +52,7 @@ export default defineConfig({
           include: [
             'lib/core/**/*.test.js',
             'lib/git/**/*.test.js',
+            'lib/platforms/bun/**/*.test.js',
             'lib/platforms/memory/**/*.test.js',
           ],
           exclude: CLOUDFLARE_ONLY,

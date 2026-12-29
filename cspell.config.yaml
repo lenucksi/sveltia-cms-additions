@@ -39,6 +39,7 @@ words:
   - maikunari
   - mimecine
   - miniflare
+  - mkdtemp
   - nodejs
   - octocat
   - Ollama
@@ -52,6 +53,7 @@ words:
   - subsec
   - Supabase
   - sveltia
+  - tmpdir
   - Turso
   - unixepoch
   - unrs
