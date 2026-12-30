@@ -24,7 +24,11 @@
     "./cloudflare": "./lib/platforms/cloudflare/index.js",
     "./package.json": "./package.json"
   },
+  "bin": {
+    "sveltia-additions-bun": "./bin/sveltia-additions-bun.js"
+  },
   "files": [
+    "bin",
     "lib",
     "migrations",
     "!**/*.test.js",
@@ -32,6 +36,7 @@
     "!lib/platforms/memory"
   ],
   "scripts": {
+    "build:bun": "bun build --compile ./bin/sveltia-additions-bun.js --outfile ./dist/sveltia-additions-bun",
     "check": "pnpm run --no-bail '/^check:.*/'",
     "check:audit": "pnpm audit --ignore-registry-errors",
     "check:cspell": "cspell --no-progress",
@@ -39,6 +44,7 @@
     "check:prettier": "prettier --check .",
     "dev": "wrangler dev",
     "format": "prettier --write .",
+    "start:bun": "bun ./bin/sveltia-additions-bun.js",
     "test": "vitest run",
     "test:live:gitea": "./scripts/live/gitea.sh",
     "test:live:gitlab": "./scripts/live/gitlab.sh",

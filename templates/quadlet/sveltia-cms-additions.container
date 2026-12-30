@@ -1,0 +1,41 @@
+# Example Podman Quadlet for Sveltia CMS Additions on Bun 1.5.0.
+# Install this file in ~/.config/containers/systemd/, create the data directory and a
+# mode-0600 environment file containing ADMIN_SECRET and optional BROKER_AUTH_* /
+# GITHUB_REBUILD_* values, then:
+#   mkdir -p ~/.local/share/sveltia-cms-additions
+#   systemctl --user daemon-reload
+#   systemctl --user start sveltia-cms-additions
+# Caddy should proxy https://<cms-host> to http://127.0.0.1:8787 and pass
+# X-Forwarded-Proto: https (Caddy does this by default on a loopback upstream).
+[Unit]
+Description=Sveltia CMS Additions (self-hosted Bun)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=sveltia-cms-additions
+Image=localhost/sveltia-cms-additions:1.5.1
+EnvironmentFile=%h/.config/sveltia-cms-additions/env
+Environment=PORT=8787
+Environment=DATA_DIR=/data
+Volume=%h/.local/share/sveltia-cms-additions:/data:Z
+UserNS=keep-id:uid=65532,gid=65532
+PublishPort=127.0.0.1:8787:8787
+ReadOnly=true
+Tmpfs=/tmp
+NoNewPrivileges=true
+DropCapability=ALL
+HealthCmd=CMD /usr/local/bin/sveltia-additions-bun --health
+HealthInterval=30s
+HealthTimeout=10s
+HealthStartPeriod=15s
+HealthRetries=3
+HealthOnFailure=kill
+
+[Service]
+Restart=on-failure
+RestartSec=10s
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

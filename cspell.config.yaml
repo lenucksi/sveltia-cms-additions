@@ -16,11 +16,13 @@ words:
   - ciphertext
   - ciphertexts
   - Codeberg
+  - Containerfile
   - customendpoint
   - Decap
   - decapcms
   - decaporg
   - deepl
+  - distroless
   - edov
   - esbuild
   - exfiltration
@@ -51,6 +53,7 @@ words:
   - prefs
   - prehash
   - prehashes
+  - quadlet
   - refetched
   - subsec
   - Supabase
@@ -61,6 +64,7 @@ words:
   - unrs
   - unstub
   - upserts
+  - upstreamable
   - workerd
   - wwwxexample
   - yml
